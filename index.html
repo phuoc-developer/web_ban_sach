@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Bán sách Ebook-Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- trang chu--->
+<nav class="navbar navbar-nav navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><img src="image/logo/logo1.jpg" class="border-0 rounded-3" style="width: 100px; height: 50px;"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item dropdown ">
+          <a class="nav-link text-light" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class=" fa-solid fa-bars"></i><span class="text-light text-uppercase fw-semibold p-3">Danh mục sản phẩm sách</span>
+          </a>
+          <ul class="dropdown-menu p-4 category-menu" data-bs-target="#navbarDropdown">
+            <li>
+              <div class="row g-3">
+                <div class="col-12 col-md-4">
+                  <h6 class="fw-bold text-uppercase text-warning mb-2">Văn học và đời sống</h6>
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=van-hoc">Sách văn học</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=tinh-cam">Sách tình cảm - lãng mạn</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=trinh-tham">Sách trinh khám - kinh dị</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=tieu-su">Sách tiểu sử - Hồi ký</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=truyen-tranh">Truyện tranh - Manga - Comic</a></li>
+                  </ul>
+                </div>
+                <div class="col-12 col-md-4">
+                  <h6 class="fw-bold text-uppercase text-warning mb-2">Kinh tế và kĩ năng</h6>
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=kinh-te">Sách kinh tế - kinh doanh</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=ky-nang">Sách kỹ năng - Sống đẹp</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=tam-ly">Sách tâm lý - Giới tính</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=nuoi-day-con">Sách nuôi dạy con</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=thieu-nhi">Sách thiếu nhi</a></li>
+                  </ul>
+                </div>
+                <div class="col-12 col-md-4">
+                  <h6 class="fw-bold text-uppercase text-warning mb-2">Học tập và chuyên ngành</h6>
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=giao-trinh">Giáo trình Đại Học - Cao đẳng</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=tham-khao">Sách tham khảo</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=ngoai-ngu">Sách học ngoại ngữ</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=tu-dien">Từ điển</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=khoa-hoc">Sách khoa học - Công nghệ</a></li>
+                    <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=lich-su">Sách  lịch sử</a></li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <form class=" search-box my-auto ms-3 me-3" method="get">
+            <input class="form-control" type="search" placeholder="Search">
+            <button type="submit" class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <li class="nav-item py-6">
+          <a class="nav-link text-light active"  href="index.html"><i class="fa-solid fa-house me-1"></i> Trang chủ</a>
+        </li>
+        <li class="nav-item py-6">
+          <a class="nav-link text-light"  href="shop.html">Cửa Hàng</a>
+        </li>
+        <li class="nav-item py-6">
+          <a class="nav-link text-light"  href="lienhe.html">Liên hệ</a>
+        </li>
+        <li class="nav-item py-6 dropdown cart-dropdown">
+          <a class="nav-link text-light dropdown-toggle no-caret d-inline-flex align-items-center" id="cartDropdownBtn" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside"  href="#">
+            <span class="cart-icon-wrap">
+              <i class="fa-solid fa-shopping-cart"></i>
+              <span class="badge rounded-pill bg-warning text-dark ms-1" id="cart-count">0</span>
+            </span>
+            <span class="d-flex fw-bold align-items-center justify-content-between">Giỏ Hàng</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-end p-3 shadow-lg border-0 mini-cart-box">
+            <div id="empty-cart-msg" class="text-center py-4 text-secondary">
+              <i class="fa-solid fa-cart-arrow-down fa-3x mb-2 opacity-50"></i>
+              <p class="mb-0 fw-medium">Giỏ hàng đang trống.</p>
+            </div>
+            <div id="list-cart-items" class="mini-cart-items"></div>
+            <div id="cart-footer-box" class="mini-cart-footer border-top pt-2 mt-2 d-none">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-secondary small">Tổng cộng: </span>
+                <span id="cart-total-price" class="mini-cart-total fw-bold">0 đồng</span>
+              </div>
+              <button class="btn btn-sm btn-checkout-green w-100 fw-bold py-2" type="button" id="checkout-btn">Đặt hàng ngay</button>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item" id="user-nav-item">
+          <a class="nav-link text-light" href="login.html">
+            <i class="fa-solid fa-user me-1"></i>Đăng nhập
+          </a>
+        </li>
+    </div>
+  </div>
+</nav>
+<div id="cart-item-template">
+  <div class="mini-cart-item d-flex align-items-center justify-content-between">
+    <div class="position-relative me-3 flex-shrink-0">
+      <img src="image/product/bongtoiluadoi.jpg" class="cart-item-img">
+      <span class="cart-item-qty-badge"></span>
+    </div>
+    <div class="flex-grow-1 pe-2">
+      <div class="cart-item-name"></div>
+      <div class="cart-item-price me-1"></div>
+    </div>
+    <button class="btn-remove-x" type="button">&times;</button>
+  </div>
+</div>
+
+<!-- Hero Banner -->
+<div class="hero-background">
+    <div class="container">
+        <div class="row g-3 align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content text-center">
+                    <h1>Ebook-online cửa hàng bán sách trực tuyến uy tín nhất hiện nay.</h1>
+                    <p>Giao hàng tận nơi phục vụ quý khách 24/7 trên toàn quốc</p>
+                      <a href="#"><button class="btn btn-sm btn-shopping fw-bold px-4 py-2" type="button"><i class="fa-solid fa-shopping-cart me-1"></i>Mua hàng ngay</button></a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="hero-banner">
+                  <img src="image/banner/banner.png" alt="" width="100%" height="100%">
+              </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Phần các Sản phẩm -->
+<div class="productCard my-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-3 reveal-on-scroll">
+      <h1 class="fw-bold m-0 section-title">Tất cả sản phẩm nổi bật</h1>
+      <a href="shop.html"><button type="button" class="btn btn-warning text-dark px-4 py-2 fw-bold text-nowrap rounded-pill w-30">Xem Thêm</button></a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <img src="image/product/bongtoiluadoi.jpg" alt="sach 1"  class="rounded-3">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=bong-toi-lua-doi" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold">Bóng tối lừa đối</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+            <div class="product-meta mt-2">
+              <div class="interactive-rating d-inline-flex align-items-center">
+                <span class="star-group ">
+                  <i class="fa-solid fa-star" data-star="1"></i>
+                  <i class="fa-solid fa-star" data-star="2"></i>
+                  <i class="fa-solid fa-star" data-star="3"></i>
+                  <i class="fa-solid fa-star" data-star="4"></i>
+                  <i class="fa-solid fa-star" data-star="5"></i>
+                </span>
+                <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+              </div>
+              <span class="sold-count ms-2">đã bán 1.2k</span>
+              <div class="live-views mt-1">
+                <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                <span class="views-number fw-bold">18</span> người đang xem
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+           
+            <img src="image/product/dongthoigian.jpg" alt="sach 1" class="rounded-3 ">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=dong-thoi-gian" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase">Dòng thời gian</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+             <div class="product-meta mt-2">
+                  <div class="interactive-rating d-inline-flex align-items-center">
+                    <span class="star-group ">
+                      <i class="fa-solid fa-star" data-star="1"></i>
+                      <i class="fa-solid fa-star" data-star="2"></i>
+                      <i class="fa-solid fa-star" data-star="3"></i>
+                      <i class="fa-solid fa-star" data-star="4"></i>
+                      <i class="fa-solid fa-star" data-star="5"></i>
+                    </span>
+                    <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+                  </div>
+                  <span class="sold-count ms-2">đã bán 1.2k</span>
+                  <div class="live-views mt-1">
+                    <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                    <span class="views-number fw-bold">18</span> người đang xem
+                  </div>
+                </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 ">
+        <div class="card">
+          <div class="card-header">
+            
+            <img src="image/product/hanhtrinhxanh.png" alt="sach 1" class="rounded-3 ">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=hanh-trinh-xanh" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase">Hành trình xanh</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+             <div class="product-meta mt-2">
+                  <div class="interactive-rating d-inline-flex align-items-center">
+                    <span class="star-group ">
+                      <i class="fa-solid fa-star" data-star="1"></i>
+                      <i class="fa-solid fa-star" data-star="2"></i>
+                      <i class="fa-solid fa-star" data-star="3"></i>
+                      <i class="fa-solid fa-star" data-star="4"></i>
+                      <i class="fa-solid fa-star" data-star="5"></i>
+                    </span>
+                    <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+                  </div>
+                  <span class="sold-count ms-2">đã bán 1.2k</span>
+                  <div class="live-views mt-1">
+                    <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                    <span class="views-number fw-bold d-inline-flex">18</span> người đang xem
+                  </div>
+                </div>
+          </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+        </div>
+        </div>
+        
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3">
+         <div class="card">
+          <div class="card-header">
+           
+            <img src="image/product/nghethuattinhte.jpg" alt="sach 1" class="rounded-3 ">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=nghe-thuat-tinh-te" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase">Nghệ thuật tinh tế</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+        <div class="product-meta mt-2">
+            <div class="interactive-rating d-inline-flex align-items-center">
+              <span class="star-group ">
+                <i class="fa-solid fa-star" data-star="1"></i>
+                <i class="fa-solid fa-star" data-star="2"></i>
+                <i class="fa-solid fa-star" data-star="3"></i>
+                <i class="fa-solid fa-star" data-star="4"></i>
+                <i class="fa-solid fa-star" data-star="5"></i>
+              </span>
+              <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+            </div>
+            <span class="sold-count ms-2">đã bán 1.2k</span>
+            <div class="live-views mt-1">
+              <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+              <span class="views-number fw-bold">18</span> người đang xem
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+        </div>
+         </div>
+       
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 ">
+         <div class="card">
+          <div class="card-header">
+           
+            <img src="image/product/nguoigiungonlua.jpg" alt="sach 1" class="rounded-3 ">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=nguoi-giu-ngon-lua" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase">Người giữ Ngọn lửa</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+              <div class="product-meta mt-2">
+                <div class="interactive-rating d-inline-flex align-items-center">
+                  <span class="star-group ">
+                    <i class="fa-solid fa-star" data-star="1"></i>
+                    <i class="fa-solid fa-star" data-star="2"></i>
+                    <i class="fa-solid fa-star" data-star="3"></i>
+                    <i class="fa-solid fa-star" data-star="4"></i>
+                    <i class="fa-solid fa-star" data-star="5"></i>
+                  </span>
+                  <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+                </div>
+                <span class="sold-count ms-2">đã bán 1.2k</span>
+                <div class="live-views mt-1">
+                  <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                  <span class="views-number fw-bold">18</span> người đang xem
+                </div>
+              </div>
+          </div>
+          
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+      </div>
+        
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 ">
+         <div class="card">
+          <div class="card-header">
+           
+            <img src="image/product/nhinvaosaohoa.jpg" alt="sach 1" class="rounded-3 ">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=nhin-vao-sao-hoa" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase">Nhìn vào sao hỏa</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+             <div class="product-meta mt-2">
+                  <div class="interactive-rating d-inline-flex align-items-center">
+                    <span class="star-group ">
+                      <i class="fa-solid fa-star" data-star="1"></i>
+                      <i class="fa-solid fa-star" data-star="2"></i>
+                      <i class="fa-solid fa-star" data-star="3"></i>
+                      <i class="fa-solid fa-star" data-star="4"></i>
+                      <i class="fa-solid fa-star" data-star="5"></i>
+                    </span>
+                    <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+                  </div>
+                  <span class="sold-count ms-2">đã bán 1.2k</span>
+                  <div class="live-views mt-1">
+                    <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                    <span class="views-number fw-bold">18</span> người đang xem
+                  </div>
+                </div>
+          </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+        </div>
+         </div>
+        
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 ">
+         <div class="card">
+         <div class="card-header">
+           
+            <img src="image/product/robotvaconnguoi.jpg" alt="sach 1" class="rounded-3 ">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=robot-va-con-nguoi" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase">Robot và con người</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+             <div class="product-meta mt-2">
+                  <div class="interactive-rating d-inline-flex align-items-center">
+                    <span class="star-group ">
+                      <i class="fa-solid fa-star" data-star="1"></i>
+                      <i class="fa-solid fa-star" data-star="2"></i>
+                      <i class="fa-solid fa-star" data-star="3"></i>
+                      <i class="fa-solid fa-star" data-star="4"></i>
+                      <i class="fa-solid fa-star" data-star="5"></i>
+                    </span>
+                    <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+                  </div>
+                  <span class="sold-count ms-2">đã bán 1.2k</span>
+                  <div class="live-views mt-1">
+                    <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                    <span class="views-number fw-bold">18</span> người đang xem
+                  </div>
+                </div>
+          </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+        </div>
+         </div>
+        
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3">
+         <div class="card">
+           <div class="card-header">
+            
+            <img src="image/product/sochivanmenh.jpg" alt="sach 1" class="rounded-3 ">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=soi-chi-van-menh" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase">Sợi chỉ vận mệnh</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+             <div class="product-meta mt-2">
+                  <div class="interactive-rating d-inline-flex align-items-center">
+                    <span class="star-group ">
+                      <i class="fa-solid fa-star" data-star="1"></i>
+                      <i class="fa-solid fa-star" data-star="2"></i>
+                      <i class="fa-solid fa-star" data-star="3"></i>
+                      <i class="fa-solid fa-star" data-star="4"></i>
+                      <i class="fa-solid fa-star" data-star="5"></i>
+                    </span>
+                    <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+                  </div>
+                  <span class="sold-count ms-2">đã bán 1.2k</span>
+                  <div class="live-views mt-1">
+                    <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                    <span class="views-number fw-bold">18</span> người đang xem
+                  </div>
+              </div>
+          </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+        </div>
+      </div>
+         </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="productCard my-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-3 reveal-on-scroll">
+      <h1 class="fw-bold m-0 section-title">Sản Phẩm bán chạy nhất</h1>
+      <a href="shop.html"><button type="button" class="btn btn-warning text-dark px-4 py-2 fw-bold text-nowrap rounded-pill w-30">Xem Thêm</button></a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-bestseller">
+              <i class="fa-solid fa-fire me-1"></i>Bán chạy
+            </span>
+            <img src="image/product/bongtoiluadoi.jpg" alt="sach 1"  class="rounded-3">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=bong-toi-lua-doi" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase fw-bold text-uppercase">Bóng tối lừa đối</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+            <div class="product-meta mt-2">
+              <div class="interactive-rating d-inline-flex align-items-center">
+                <span class="star-group ">
+                  <i class="fa-solid fa-star" data-star="1"></i>
+                  <i class="fa-solid fa-star" data-star="2"></i>
+                  <i class="fa-solid fa-star" data-star="3"></i>
+                  <i class="fa-solid fa-star" data-star="4"></i>
+                  <i class="fa-solid fa-star" data-star="5"></i>
+                </span>
+                <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+              </div>
+              <span class="sold-count ms-2">đã bán 1.2k</span>
+              <div class="live-views mt-1">
+                <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                <span class="views-number fw-bold">18</span> người đang xem
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+
+     <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-bestseller">
+              <i class="fa-solid fa-fire me-1"></i>Bán chạy
+            </span>
+            <img src="image/product/dongthoigian.jpg" alt="sach 1"  class="rounded-3">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=dong-thoi-gian" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase fw-bold text-uppercase">Dòng thời gian</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+            <div class="product-meta mt-2">
+              <div class="interactive-rating d-inline-flex align-items-center">
+                <span class="star-group ">
+                  <i class="fa-solid fa-star" data-star="1"></i>
+                  <i class="fa-solid fa-star" data-star="2"></i>
+                  <i class="fa-solid fa-star" data-star="3"></i>
+                  <i class="fa-solid fa-star" data-star="4"></i>
+                  <i class="fa-solid fa-star" data-star="5"></i>
+                </span>
+                <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+              </div>
+              <span class="sold-count ms-2">đã bán 1.2k</span>
+              <div class="live-views mt-1">
+                <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                <span class="views-number fw-bold">18</span> người đang xem
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+
+    <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-bestseller">
+              <i class="fa-solid fa-fire me-1"></i>Bán chạy
+            </span>
+            <img src="image/product/hanhtrinhxanh.png" alt="sach 1"  class="rounded-3">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=hanh-trinh-xanh" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase fw-bold text-uppercase">Hành trình xanh</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+            <div class="product-meta mt-2">
+              <div class="interactive-rating d-inline-flex align-items-center">
+                <span class="star-group ">
+                  <i class="fa-solid fa-star" data-star="1"></i>
+                  <i class="fa-solid fa-star" data-star="2"></i>
+                  <i class="fa-solid fa-star" data-star="3"></i>
+                  <i class="fa-solid fa-star" data-star="4"></i>
+                  <i class="fa-solid fa-star" data-star="5"></i>
+                </span>
+                <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+              </div>
+              <span class="sold-count ms-2">đã bán 1.2k</span>
+              <div class="live-views mt-1">
+                <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                <span class="views-number fw-bold">18</span> người đang xem
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+      
+      
+      <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-bestseller">
+              <i class="fa-solid fa-fire me-1"></i>Bán chạy
+            </span>
+            <img src="image/product/nghethuattinhte.jpg" alt="sach 1"  class="rounded-3">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=nghe-thuat-tinh-te" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase fw-bold text-uppercase">Nghệ thuật tinh tế</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+            <div class="product-meta mt-2">
+              <div class="interactive-rating d-inline-flex align-items-center">
+                <span class="star-group ">
+                  <i class="fa-solid fa-star" data-star="1"></i>
+                  <i class="fa-solid fa-star" data-star="2"></i>
+                  <i class="fa-solid fa-star" data-star="3"></i>
+                  <i class="fa-solid fa-star" data-star="4"></i>
+                  <i class="fa-solid fa-star" data-star="5"></i>
+                </span>
+                <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+              </div>
+              <span class="sold-count ms-2">đã bán 1.2k</span>
+              <div class="live-views mt-1">
+                <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                <span class="views-number fw-bold">18</span> người đang xem
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+
+     <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-bestseller">
+              <i class="fa-solid fa-fire me-1"></i>Bán chạy
+            </span>
+            <img src="image/product/nguoigiungonlua.jpg" alt="sach 1"  class="rounded-3">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=nguoi-giu-ngon-lua" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase fw-bold text-uppercase">Người giữ ngọn lửa</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+            <div class="product-meta mt-2">
+              <div class="interactive-rating d-inline-flex align-items-center">
+                <span class="star-group ">
+                  <i class="fa-solid fa-star" data-star="1"></i>
+                  <i class="fa-solid fa-star" data-star="2"></i>
+                  <i class="fa-solid fa-star" data-star="3"></i>
+                  <i class="fa-solid fa-star" data-star="4"></i>
+                  <i class="fa-solid fa-star" data-star="5"></i>
+                </span>
+                <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+              </div>
+              <span class="sold-count ms-2">đã bán 1.2k</span>
+              <div class="live-views mt-1">
+                <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                <span class="views-number fw-bold">18</span> người đang xem
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-bestseller">
+              <i class="fa-solid fa-fire me-1"></i>Bán chạy
+            </span>
+            <img src="image/product/nhinvaosaohoa.jpg" alt="sach 1"  class="rounded-3">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=nhin-vao-sao-hoa" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase fw-bold text-uppercase">Nhìn vào sao hỏa</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+            <div class="product-meta mt-2">
+              <div class="interactive-rating d-inline-flex align-items-center">
+                <span class="star-group ">
+                  <i class="fa-solid fa-star" data-star="1"></i>
+                  <i class="fa-solid fa-star" data-star="2"></i>
+                  <i class="fa-solid fa-star" data-star="3"></i>
+                  <i class="fa-solid fa-star" data-star="4"></i>
+                  <i class="fa-solid fa-star" data-star="5"></i>
+                </span>
+                <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+              </div>
+              <span class="sold-count ms-2">đã bán 1.2k</span>
+              <div class="live-views mt-1">
+                <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                <span class="views-number fw-bold">18</span> người đang xem
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+
+     <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-bestseller">
+              <i class="fa-solid fa-fire me-1"></i>Bán chạy
+            </span>
+            <img src="image/product/robotvaconnguoi.jpg" alt="sach 1"  class="rounded-3">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=robot-va-con-nguoi" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase fw-bold text-uppercase">Robot và con người</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+            <div class="product-meta mt-2">
+              <div class="interactive-rating d-inline-flex align-items-center">
+                <span class="star-group ">
+                  <i class="fa-solid fa-star" data-star="1"></i>
+                  <i class="fa-solid fa-star" data-star="2"></i>
+                  <i class="fa-solid fa-star" data-star="3"></i>
+                  <i class="fa-solid fa-star" data-star="4"></i>
+                  <i class="fa-solid fa-star" data-star="5"></i>
+                </span>
+                <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+              </div>
+              <span class="sold-count ms-2">đã bán 1.2k</span>
+              <div class="live-views mt-1">
+                <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                <span class="views-number fw-bold">18</span> người đang xem
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-bestseller">
+              <i class="fa-solid fa-fire me-1"></i>Bán chạy
+            </span>
+            <img src="image/product/sochivanmenh.jpg" alt="sach 1"  class="rounded-3">
+            <div class="product-hover-action">
+              <div class="hover-icon-group me-2">
+                <button type="button" class="btn-hover-circle btn-quick-cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button type="button" class="btn-hover-circle btn-wishlist"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <a href="chitiet.html?book=so-chi-van-menh" class="btn btn-sm btn-warning fw-bold px-3 rounded-pill btn-view-detail"><i class="fa-regular fa-eye me-1"></i>Xem Chi tiết</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-uppercase fw-bold text-uppercase fw-bold text-uppercase">Sợ chỉ vận mệnh</h5>
+            <span class="old-price me-2">1.5 triệu </span>
+            <span class="price me-2">500,000 đồng</span>
+
+            <div class="product-meta mt-2">
+              <div class="interactive-rating d-inline-flex align-items-center">
+                <span class="star-group ">
+                  <i class="fa-solid fa-star" data-star="1"></i>
+                  <i class="fa-solid fa-star" data-star="2"></i>
+                  <i class="fa-solid fa-star" data-star="3"></i>
+                  <i class="fa-solid fa-star" data-star="4"></i>
+                  <i class="fa-solid fa-star" data-star="5"></i>
+                </span>
+                <span class="rating-score fw-bold ms-1 text-dark">4.9</span>
+              </div>
+              <span class="sold-count ms-2">đã bán 1.2k</span>
+              <div class="live-views mt-1">
+                <span class="pulse-dot"><i class="fa-solid fa-eye me-1"></i>lượt xem:</span>
+                <span class="views-number fw-bold">18</span> người đang xem
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-shopping-cart fw-bold"><i class="fa-solid fa-shopping-cart me-1"></i>Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<button class="btn btn-sm btn-warning rounded-circle small" id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- Phần chân trang -->
+<footer class="footer-section bg-dark text-light pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4 justify-content-between">
+      <div class="col-6 col-md-6 col-lg-3">
+        <div class="d-flex align-items-center mb-3">
+          <img src="image/logo/logo.jpg" alt="" style="height: 40px;" class="me-2">
+          <h5 class="fw-bold text-uppercase mb-0 text-warning">Ebook Online</h5>
+        </div>
+        <p class="text-white small mb-3" style="line-height: 1.6; max-width: 100%;">Cửa hàng bán sách trực tuyến uy tín nhất hiện nay. Cung cấp đa dạng các đầu sách hay, sách kỹ năng, văn học và Ebook bản quyển với dịch vụ giao hàng tận nơi 24/7 trên toàn quốc.</p>
+        <div class="socail-link mt-3">
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold text-uppercase mb-3 text-white">Liên kết</h6>
+        <ul class="list-unstyled footer-links small">
+          <li class="mb-2"><a href="index.html" class="text-light text-decoration-none">Trang chủ</a></li>
+          <li class="mb-2"><a href="shop.html" class="text-light text-decoration-none">Cửa hàng</a></li>
+          <li class="mb-2"><a href="lienhe.html" class="text-light text-decoration-none">Liên hệ</a></li>
+          <li class="mb-2"><a href="shop.html" class="text-light text-decoration-none">Giỏ hàng</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-6 col-lg-3">
+        <h6 class="fw-bold text-uppercase mb-3 text-white">Chính sách khách hàng</h6>
+        <ul class="list-unstyled footer-links small">
+          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Hướng dẫn mua hàng</a></li>
+          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Chính sách đổi trả</a></li>
+          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Bảo mật thông tin</a></li>
+          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Phương thức thanh toán</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-6 col-lg-3">
+        <h6 class="fw-bold text-uppercase mb-3 text-white">Liên hệ</h6>
+        <ul class="list-unstyled footer-links small">
+          <li class="mb-2"><i class="fa-solid fa-location-dot text-warning me-2"></i>KP.Thạnh Hòa, P.Thới Hòa, TP.HCM</a></li>
+          <li class="mb-2"><i class="fa-solid fa-phone text-warning me-2"></i>0909 123 456</a></li>
+          <li class="mb-2"><i class="fa-solid fa-envelope text-warning me-2"></i> support@ebookonline.com.vn</a></li>
+          <li class="mb-2"><i class="fa-solid fa-clock text-warning me-2"></i> Phục vụ 24/7 trên toàn quốc</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="text-center text-secondary small">
+      &copy; 2026 <span class="text-warning fw-bold">Thuộc bản quyền của nhóm 1</span>. All rights reserved
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

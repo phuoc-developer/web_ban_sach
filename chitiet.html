@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sách - Ebook Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="detail-page">
+
+    <!-- Thanh điều hướng -->
+    <nav class="navbar navbar-nav navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><img src="image/logo/logo1.jpg" class="border-0 rounded-3" style="width: 100px; height: 50px;"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item dropdown ">
+          <a class="nav-link text-light" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class=" fa-solid fa-bars"></i><span class="text-light text-uppercase fw-semibold p-3">Danh mục sản phẩm sách</span>
+          </a>
+          <ul class="dropdown-menu category-menu" data-bs-target="#navbarDropdown">
+            <div class="col-md-3">
+                <li><a class="dropdown-item" href="#">Sách tham khảo</a></li>
+                <li><a class="dropdown-item" href="#">Sách tiếng nói</a></li>
+                <li><a class="dropdown-item" href="#">Sách Giáo khoa</a></li>
+                <li><a class="dropdown-item" href="#">Sách tham khảo</a></li>
+                <li><a class="dropdown-item" href="#">Sách tiếng nói</a></li>
+                <li><a class="dropdown-item" href="#">Sách Giáo khoa</a></li>
+                <li><a class="dropdown-item" href="#">Sách tham khảo</a></li>
+                <li><a class="dropdown-item" href="#">Sách tiếng nói</a></li>
+                <li><a class="dropdown-item" href="#">Sách Giáo khoa</a></li>
+            </div>
+            <div class="col-md-3">
+                <li><a class="dropdown-item" href="#">Sách tham khảo</a></li>
+                <li><a class="dropdown-item" href="#">Sách tiếng nói</a></li>
+                <li><a class="dropdown-item" href="#">Sách Giáo khoa</a></li>
+            </div>
+            <div class="col-md-3">
+                <li><a class="dropdown-item" href="#">Sách tham khảo</a></li>
+                <li><a class="dropdown-item" href="#">Sách tiếng nói</a></li>
+                <li><a class="dropdown-item" href="#">Sách Giáo khoa</a></li>
+            </div>
+            <div class="col-md-3">
+                <li><a class="dropdown-item" href="#">Sách tham khảo</a></li>
+                <li><a class="dropdown-item" href="#">Sách tiếng nói</a></li>
+                <li><a class="dropdown-item" href="#">Sách Giáo khoa</a></li>
+            </div>
+          </ul>
+        </li>
+        <form class=" search-box my-auto ms-3 me-3" method="get">
+            <input class="form-control" type="search" placeholder="Search">
+            <button type="submit" class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <li class="nav-item py-6">
+          <a class="nav-link text-light active"  href="index.html"><i class="fa-solid fa-house me-1"></i> Trang chủ</a>
+        </li>
+        <li class="nav-item py-6">
+          <a class="nav-link text-light"  href="shop.html">Cửa Hàng</a>
+        </li>
+        <li class="nav-item py-6">
+          <a class="nav-link text-light"  href="lienhe.html">Liên hệ</a>
+        </li>
+        <li class="nav-item py-6 dropdown cart-dropdown">
+          <a class="nav-link text-light dropdown-toggle no-caret d-inline-flex align-items-center" id="cartDropdownBtn" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside"  href="#">
+            <span class="cart-icon-wrap">
+              <i class="fa-solid fa-shopping-cart"></i>
+              <span class="badge rounded-pill bg-warning text-dark ms-1" id="cart-count">0</span>
+            </span>
+            <span class="d-flex fw-bold align-items-center justify-content-between">Giỏ Hàng</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-end p-3 shadow-lg border-0 mini-cart-box">
+            <div id="empty-cart-msg" class="text-center py-4 text-secondary">
+              <i class="fa-solid fa-cart-arrow-down fa-3x mb-2 opacity-50"></i>
+              <p class="mb-0 fw-medium">Giỏ hàng đang trống.</p>
+            </div>
+            <div id="list-cart-items" class="mini-cart-items"></div>
+            <div id="cart-footer-box" class="mini-cart-footer border-top pt-2 mt-2 d-none">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-secondary small">Tổng cộng: </span>
+                <span id="cart-total-price" class="mini-cart-total fw-bold">0 đồng</span>
+              </div>
+              <button class="btn btn-sm btn-checkout-green w-100 fw-bold py-2" type="button" id="checkout-btn">Đặt hàng ngay</button>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item" id="user-nav-item">
+          <a class="nav-link text-light" href="login.html">
+            <i class="fa-solid fa-user me-1"></i>Đăng nhập
+          </a>
+        </li>
+    </div>
+  </div>
+</nav>
+<div id="cart-item-template">
+  <div class="mini-cart-item d-flex align-items-center justify-content-between">
+    <div class="position-relative me-3 flex-shrink-0">
+      <img src="image/product/bongtoiluadoi.jpg" class="cart-item-img">
+      <span class="cart-item-qty-badge"></span>
+    </div>
+    <div class="flex-grow-1 pe-2">
+      <div class="cart-item-name"></div>
+      <div class="cart-item-price me-1"></div>
+    </div>
+    <button class="btn-remove-x" type="button">&times;</button>
+  </div>
+</div>
+
+
+    <!-- Nội dung chính -->
+    <main class="container my-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb small mb-0">
+                    <li class="breadcrumb-item"><a href="shop.html" class="text-decoration-none">Cửa hàng</a></li>
+                    <li class="breadcrumb-item active" id="bookBreadcrumb" aria-current="page">Chi tiết sách</li>
+                </ol>
+            </nav>
+            <a href="shop.html" class="btn btn-outline-dark btn-sm">
+                <i class="fa-solid fa-arrow-left me-1"></i>Quay lại cửa hàng
+            </a>
+        </div>
+
+        <div class="detail-card bg-white rounded-3 shadow-sm p-4 mb-5">
+            <div class="row g-4 align-items-start">
+                <!-- Cột trái: Ảnh sách -->
+                <div class="col-lg-5 d-flex justify-content-center align-items-start">
+                    <div class="detail-img-box border rounded-3 p-3">
+                        <img id="bookMainImg" src="image/product/bongtoiluadoi.jpg" alt="Bìa sách"
+                            class="rounded-2 detail-main-img">
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông tin & mua hàng -->
+                <div class="col-lg-7">
+                    <span class="badge bg-warning text-dark mb-2" id="bookCategory">Sách văn học</span>
+                    <h1 class="h3 fw-bold mb-2" id="bookTitle">Bóng tối lừa dối</h1>
+
+                    <div class="d-flex align-items-baseline gap-3 my-3">
+                        <span class="h4 fw-bold text-danger mb-0" id="bookPrice">500,000 đồng</span>
+                        <span class="text-muted text-decoration-line-through" id="bookOldPrice">1.5 triệu</span>
+                    </div>
+
+                    <p class="text-secondary mb-4 detail-short-desc" id="bookShortDesc"></p>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small d-block">Chọn phiên bản:</label>
+                        <div class="btn-group" role="group" aria-label="Phiên bản sách">
+                            <input type="radio" class="btn-check" name="bookEdition" id="editionPrint"
+                                value="Sách giấy bìa mềm" checked>
+                            <label class="btn btn-outline-dark btn-sm" for="editionPrint">Sách giấy bìa mềm</label>
+
+                            <input type="radio" class="btn-check" name="bookEdition" id="editionEbook"
+                                value="Ebook (EPUB / PDF)">
+                            <label class="btn btn-outline-dark btn-sm" for="editionEbook">Ebook (EPUB / PDF)</label>
+                        </div>
+                    </div>
+
+                    <ul class="list-unstyled small border-top border-bottom py-3 mb-4 detail-meta">
+                        <li class="mb-2"><strong>Tác giả:</strong> <span id="bookAuthor"></span></li>
+                        <li class="mb-2"><strong>Nhà xuất bản:</strong> <span id="bookPublisher"></span></li>
+                        <li class="mb-2"><strong>Mã sách:</strong> <span id="bookCode"></span></li>
+                        <li><strong>Tình trạng:</strong> <span class="text-success fw-semibold">Còn hàng</span></li>
+                    </ul>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <div class="input-group detail-qty-group">
+                            <button class="btn btn-outline-secondary" type="button" id="btnMinus">-</button>
+                            <input type="text" class="form-control text-center" id="bookQty" value="1" readonly>
+                            <button class="btn btn-outline-secondary" type="button" id="btnPlus">+</button>
+                        </div>
+
+                        <button type="button" class="btn btn-warning fw-bold px-4 py-2" id="btnAddToCart">
+                            <i class="fa-solid fa-cart-plus me-2"></i>Thêm vào giỏ hàng
+                        </button>
+
+                        <button type="button" class="btn btn-outline-danger py-2 px-3" id="btnWishlist"
+                            title="Yêu thích">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab mô tả & thông tin -->
+            <div class="mt-5">
+                <ul class="nav nav-tabs" id="detailTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-desc"
+                            type="button">Mô tả chi tiết</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-specs"
+                            type="button">Thông tin xuất bản</button>
+                    </li>
+                </ul>
+                <div class="tab-content border border-top-0 rounded-bottom p-4">
+                    <div class="tab-pane fade show active" id="tab-desc">
+                        <p id="bookFullDesc" class="mb-0 detail-full-desc"></p>
+                    </div>
+                    <div class="tab-pane fade" id="tab-specs">
+                        <table class="table table-bordered mb-0 small">
+                            <tbody>
+                                <tr>
+                                    <th class="detail-spec-th">Tên tác phẩm</th>
+                                    <td id="specTitle"></td>
+                                </tr>
+                                <tr>
+                                    <th>Danh mục</th>
+                                    <td id="specCategory"></td>
+                                </tr>
+                                <tr>
+                                    <th>Nhà xuất bản</th>
+                                    <td id="specPublisher"></td>
+                                </tr>
+                                <tr>
+                                    <th>Định dạng hỗ trợ</th>
+                                    <td>Sách in bìa mềm, Ebook EPUB &amp; PDF</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sách gợi ý khác -->
+        <section>
+            <h2 class="h4 fw-bold mb-3">Có thể bạn cũng thích</h2>
+            <div class="row g-3" id="relatedBooksRow"></div>
+        </section>
+
+        <!-- Mẫu card sách gợi ý -->
+        <!-- Mẫu card sách gợi ý -->
+        <template id="relatedBookTemplate">
+            <div class="col-md-4">
+                <div class="related-book-card h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <a class="text-decoration-none text-dark d-block related-link">
+                            <img class="related-book-img rounded-3 mb-3">
+                            <h6 class="fw-bold mb-2 related-title"></h6>
+                        </a>
+                        <div class="d-flex align-items-baseline gap-2 mb-3">
+                            <span class="text-muted text-decoration-line-through small related-old-price"></span>
+                            <span class="fw-bold text-dark related-price"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-warning fw-semibold px-3 py-2 rounded-2 related-add-btn">
+                            <i class="fa-solid fa-cart-shopping me-1"></i> Thêm vào giỏ hàng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </main>
+
+    <!-- Thông báo nhỏ khi thêm vào giỏ -->
+    <div class="detail-toast" id="detailToast" role="status" aria-live="polite"></div>
+
+    <!-- Chân trang -->
+    <footer class="footer-section bg-dark text-light pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4 justify-content-between">
+      <div class="col-6 col-md-6 col-lg-3">
+        <div class="d-flex align-items-center mb-3">
+          <img src="image/logo/logo.jpg" alt="" style="height: 40px;" class="me-2">
+          <h5 class="fw-bold text-uppercase mb-0 text-warning">Ebook Online</h5>
+        </div>
+        <p class="text-white small mb-3" style="line-height: 1.6; max-width: 100%;">Cửa hàng bán sách trực tuyến uy tín nhất hiện nay. Cung cấp đa dạng các đầu sách hay, sách kỹ năng, văn học và Ebook bản quyển với dịch vụ giao hàng tận nơi 24/7 trên toàn quốc.</p>
+        <div class="socail-link mt-3">
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold text-uppercase mb-3 text-white">Liên kết</h6>
+        <ul class="list-unstyled footer-links small">
+          <li class="mb-2"><a href="index.html" class="text-light text-decoration-none">Trang chủ</a></li>
+          <li class="mb-2"><a href="shop.html" class="text-light text-decoration-none">Cửa hàng</a></li>
+          <li class="mb-2"><a href="lienhe.html" class="text-light text-decoration-none">Liên hệ</a></li>
+          <li class="mb-2"><a href="shop.html" class="text-light text-decoration-none">Giỏ hàng</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-6 col-lg-3">
+        <h6 class="fw-bold text-uppercase mb-3 text-white">Chính sách khách hàng</h6>
+        <ul class="list-unstyled footer-links small">
+          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Hướng dẫn mua hàng</a></li>
+          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Chính sách đổi trả</a></li>
+          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Bảo mật thông tin</a></li>
+          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Phương thức thanh toán</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-6 col-lg-3">
+        <h6 class="fw-bold text-uppercase mb-3 text-white">Liên hệ</h6>
+        <ul class="list-unstyled footer-links small">
+          <li class="mb-2"><i class="fa-solid fa-location-dot text-warning me-2"></i>KP.Thạnh Hòa, P.Thới Hòa, TP.HCM</a></li>
+          <li class="mb-2"><i class="fa-solid fa-phone text-warning me-2"></i>0909 123 456</a></li>
+          <li class="mb-2"><i class="fa-solid fa-envelope text-warning me-2"></i> support@ebookonline.com.vn</a></li>
+          <li class="mb-2"><i class="fa-solid fa-clock text-warning me-2"></i> Phục vụ 24/7 trên toàn quốc</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="text-center text-secondary small">
+      &copy; 2026 <span class="text-warning fw-bold">Thuộc bản quyền của nhóm 1</span>. All rights reserved
+    </div>
+  </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

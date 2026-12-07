@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ – Ebook-Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Hình nền: tường giá sách (vẽ bằng script.js) -->
+  <div class="scene" aria-hidden="true">
+    <svg id="bookwall" viewBox="0 0 1920 920" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+
+  <nav class="navbar navbar-nav navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><img src="image/logo/logo1.jpg" class="border-0 rounded-3" style="width: 100px; height: 50px;"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown ">
+            <a class="nav-link text-light" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class=" fa-solid fa-bars"></i><span class="text-light text-uppercase fw-semibold p-3">Danh mục sản phẩm sách</span>
+            </a>
+            <ul class="dropdown-menu category-menu" data-bs-target="#navbarDropdown">
+              <li>
+                <div class="row g-3">
+                  <div class="col-12 col-md-4">
+                    <h6 class="fw-bold text-uppercase text-warning mb-2">Văn học và đời sống</h6>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=van-hoc">Sách văn học</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=tinh-cam">Sách tình cảm - lãng mạn</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=trinh-tham">Sách trinh khám - kinh dị</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=tieu-su">Sách tiểu sử - Hồi ký</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link " href="shop.html?category=truyen-tranh">Truyện tranh - Manga - Comic</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <h6 class="fw-bold text-uppercase text-warning mb-2">Kinh tế và kĩ năng</h6>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=kinh-te">Sách kinh tế - kinh doanh</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=ky-nang">Sách kỹ năng - Sống đẹp</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=tam-ly">Sách tâm lý - Giới tính</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=nuoi-day-con">Sách nuôi dạy con</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=thieu-nhi">Sách thiếu nhi</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <h6 class="fw-bold text-uppercase text-warning mb-2">Học tập và chuyên ngành</h6>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=giao-trinh">Giáo trình Đại Học - Cao đẳng</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=tham-khao">Sách tham khảo</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=ngoai-ngu">Sách học ngoại ngữ</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=tu-dien">Từ điển</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=khoa-hoc">Sách khoa học - Công nghệ</a></li>
+                      <li><a class="dropdown-item text-dark text-decoration-none category-link" href="shop.html?category=lich-su">Sách  lịch sử</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <form class="search-box my-auto ms-3 me-3" method="get">
+              <input class="form-control" type="search" placeholder="Search">
+              <button type="submit" class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </form>
+          <li class="nav-item py-6">
+            <a class="nav-link text-light" href="index.html"><i class="fa-solid fa-house me-1"></i> Trang chủ</a>
+          </li>
+          <li class="nav-item py-6">
+            <a class="nav-link text-light" href="shop.html">Cửa Hàng</a>
+          </li>
+          <li class="nav-item py-6">
+            <a class="nav-link text-light active"  href="lienhe.html">Liên hệ</a>
+          </li>
+          <li class="nav-item py-6 dropdown cart-dropdown">
+            <a class="nav-link text-light dropdown-toggle no-caret d-inline-flex align-items-center" id="cartDropdownBtn" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside"  href="#">
+              <span class="cart-icon-wrap">
+                <i class="fa-solid fa-shopping-cart"></i>
+                <span class="badge rounded-pill bg-warning text-dark ms-1" id="cart-count">0</span>
+              </span>
+              <span class="d-flex fw-bold align-items-center justify-content-between">Giỏ Hàng</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end p-3 shadow-lg border-0 mini-cart-box">
+              <div id="empty-cart-msg" class="text-center py-4 text-secondary">
+                <i class="fa-solid fa-cart-arrow-down fa-3x mb-2 opacity-50"></i>
+                <p class="mb-0 fw-medium">Giỏ hàng đang trống.</p>
+              </div>
+              <div id="list-cart-items" class="mini-cart-items"></div>
+              <div id="cart-footer-box" class="mini-cart-footer border-top pt-2 mt-2 d-none">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="text-secondary small">Tổng cộng: </span>
+                  <span id="cart-total-price" class="mini-cart-total fw-bold">0 đồng</span>
+                </div>
+                <button class="btn btn-sm btn-checkout-green w-100 fw-bold py-2" type="button" id="checkout-btn">Đặt hàng ngay</button>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item" id="user-nav-item">
+            <a class="nav-link text-light" href="login.html">
+              <i class="fa-solid fa-user me-1"></i>Đăng nhập
+            </a>
+          </li>
+      </div>
+    </div>
+  </nav>
+  <div id="cart-item-template">
+    <div class="mini-cart-item d-flex align-items-center justify-content-between">
+      <div class="position-relative me-3 flex-shrink-0">
+        <img src="image/product/bongtoiluadoi.jpg" class="cart-item-img">
+        <span class="cart-item-qty-badge"></span>
+      </div>
+      <div class="flex-grow-1 pe-2">
+        <div class="cart-item-name"></div>
+        <div class="cart-item-price me-1"></div>
+      </div>
+      <button class="btn-remove-x" type="button">&times;</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="panel">
+        <section class="hero">
+          <div class="art">
+            <svg viewBox="0 0 480 430" role="img" aria-label="Tranh minh họa chồng sách, sách mở và đèn đọc sách">
+              <!-- nền tròn -->
+              <circle cx="235" cy="215" r="190" fill="#ffe6cf"/>
+              <circle cx="235" cy="215" r="150" fill="#ffd8b8" opacity=".6"/>
+              <!-- sao nhỏ -->
+              <g fill="#fff">
+                <circle cx="70" cy="90" r="4"/><circle cx="410" cy="70" r="3"/><circle cx="445" cy="200" r="4"/><circle cx="40" cy="230" r="3"/>
+                <circle cx="120" cy="40" r="3"/>
+              </g>
+
+              <!-- bóng sàn -->
+              <ellipse cx="240" cy="396" rx="190" ry="14" fill="rgba(60,40,30,.18)"/>
+
+              <!-- chậu cây -->
+              <g>
+                <ellipse cx="42" cy="330" rx="12" ry="40" fill="#5e8a4a" transform="rotate(-28 42 360)"/>
+                <ellipse cx="50" cy="322" rx="11" ry="42" fill="#79a35f" transform="rotate(8 50 360)"/>
+                <ellipse cx="62" cy="334" rx="11" ry="36" fill="#4f7a3f" transform="rotate(34 62 360)"/>
+                <path d="M24 394 L66 394 L61 352 L29 352 Z" fill="#b5532a"/>
+                <rect x="26" y="348" width="38" height="8" rx="2" fill="#c9683b"/>
+              </g>
+
+              <!-- chồng sách -->
+              <g>
+                <!-- sách 1 -->
+                <rect x="78" y="346" width="340" height="46" rx="5" fill="#8a2f2f"/>
+                <rect x="94" y="354" width="318" height="30" rx="2" fill="#f1e6cc"/>
+                <rect x="78" y="346" width="18" height="46" rx="5" fill="#6e2323"/>
+                <g stroke="#d8c9a6" stroke-width="2"><line x1="104" y1="364" x2="404" y2="364"/><line x1="104" y1="374" x2="404" y2="374"/></g>
+                <!-- sách 2 -->
+                <rect x="100" y="302" width="290" height="44" rx="5" fill="#2f6b5e"/>
+                <rect x="116" y="310" width="268" height="28" rx="2" fill="#f1e6cc"/>
+                <rect x="100" y="302" width="18" height="44" rx="5" fill="#235247"/>
+                <g stroke="#d8c9a6" stroke-width="2"><line x1="124" y1="320" x2="378" y2="320"/><line x1="124" y1="330" x2="378" y2="330"/></g>
+                <!-- sách 3 -->
+                <rect x="86" y="260" width="316" height="42" rx="5" fill="#c98a2b"/>
+                <rect x="102" y="268" width="294" height="26" rx="2" fill="#f1e6cc"/>
+                <rect x="86" y="260" width="18" height="42" rx="5" fill="#a56f1e"/>
+                <g stroke="#d8c9a6" stroke-width="2"><line x1="110" y1="276" x2="390" y2="276"/><line x1="110" y1="286" x2="390" y2="286"/></g>
+                <!-- sách 4 -->
+                <rect x="116" y="222" width="256" height="38" rx="5" fill="#2d5a7b"/>
+                <rect x="132" y="229" width="234" height="24" rx="2" fill="#f1e6cc"/>
+                <rect x="116" y="222" width="18" height="38" rx="5" fill="#1f4360"/>
+                <g stroke="#d8c9a6" stroke-width="2"><line x1="140" y1="238" x2="360" y2="238"/><line x1="140" y1="246" x2="360" y2="246"/></g>
+              </g>
+
+              <!-- sách mở trên cùng -->
+              <g>
+                <path d="M244 220 Q190 196 124 206 L124 146 Q190 138 244 164 Z" fill="#fffaf0" stroke="#e0d2b0" stroke-width="2"/>
+                <path d="M244 220 Q298 196 364 206 L364 146 Q298 138 244 164 Z" fill="#fffaf0" stroke="#e0d2b0" stroke-width="2"/>
+                <path d="M244 164 L244 220" stroke="#cdbb92" stroke-width="3"/>
+                <g fill="none" stroke="#cfc3a6" stroke-width="3" stroke-linecap="round">
+                  <path d="M140 164 Q190 158 228 178"/><path d="M140 178 Q190 172 228 192"/><path d="M140 192 Q190 186 228 206"/>
+                  <path d="M260 178 Q298 158 348 164"/><path d="M260 192 Q298 172 348 178"/>
+                </g>
+                <!-- trái tim nhỏ trên trang phải -->
+                <path d="M312 198 c-9-7-14-11-14-16 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-5 9-14 16z" fill="#e53e6a"/>
+                <!-- dải đánh dấu -->
+                <path d="M244 220 L244 250 L252 242 L260 250 L260 222 Z" fill="#e53e6a"/>
+              </g>
+
+              <!-- đèn đọc sách -->
+              <g>
+                <polygon points="368,122 440,122 470,330 338,330" fill="#ffe28a" opacity=".22"/>
+                <ellipse cx="440" cy="396" rx="34" ry="8" fill="#3b3646"/>
+                <line x1="440" y1="394" x2="440" y2="118" stroke="#3b3646" stroke-width="8" stroke-linecap="round"/>
+                <path d="M440 118 Q440 78 392 80" fill="none" stroke="#3b3646" stroke-width="8" stroke-linecap="round"/>
+                <path d="M378 80 L408 80 L424 122 L362 122 Z" fill="#e0733a"/>
+                <ellipse cx="393" cy="124" rx="31" ry="5" fill="#ffe28a"/>
+              </g>
+            </svg>
+          </div>
+          <div class="form-side">
+            <h1>Bạn cần hỗ trợ?</h1>
+            <p class="lead">Ebook-Online rất hân hạnh được hỗ trợ bạn, hãy để lại thông tin cho chúng tôi nhé. Yêu cầu của bạn sẽ được xử lý và phản hồi trong thời gian sớm nhất.</p>
+            <form id="contact-form" novalidate>
+              <div class="two">
+                <label class="field">
+                  <span>Họ tên*</span>
+                  <input type="text" id="c-name" placeholder="Tên đầy đủ" autocomplete="name">
+                  <small class="error" data-for="c-name"></small>
+                </label>
+                <label class="field">
+                  <span>Email*</span>
+                  <input type="email" id="c-email" placeholder="Địa chỉ email" autocomplete="email">
+                  <small class="error" data-for="c-email"></small>
+                </label>
+              </div>
+              <label class="field">
+                <span>Chủ đề</span>
+                <select id="c-topic">
+                  <option>Hỗ trợ đơn hàng</option>
+                  <option>Tư vấn chọn sách</option>
+                  <option>Đổi trả / hoàn tiền</option>
+                  <option>Hợp tác – liên kết</option>
+                  <option>Khác</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Tin nhắn*</span>
+                <textarea id="c-msg" rows="4" placeholder="Đừng ngại hỏi về đơn hàng hoặc cuốn sách bạn đang tìm"></textarea>
+                <small class="error" data-for="c-msg"></small>
+              </label>
+              <button type="submit" class="btn-send w-100  ps-2">Gửi</button>
+              <p class="sent" id="sent" hidden>✅ Cảm ơn bạn! Ebook-Online đã nhận được tin nhắn và sẽ phản hồi sớm.</p>
+            </form>
+          </div>
+        </section>
+    </div>
+  </div>
+  <!-- Phần chân trang -->
+  <footer class="footer-section bg-dark text-light pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-lg-3 col-md-6">
+          <div class="d-flex align-items-center mb-3">
+            <img src="image/logo/logo.jpg" alt="" style="height: 40px;" class="me-2">
+            <h5 class="fw-bold text-uppercase mb-0 text-warning">Ebook Online</h5>
+          </div>
+          <p class="text-white small mb-3" style="line-height: 1.6; max-width: 100%;">Cửa hàng bán sách trực tuyến uy tín nhất hiện nay. Cung cấp đa dạng các đầu sách hay, sách kỹ năng, văn học và Ebook bản quyển với dịch vụ giao hàng tận nơi 24/7 trên toàn quốc.</p>
+          <div class="socail-link mt-3">
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6 class="fw-bold text-uppercase mb-3 text-white">Liên kết</h6>
+          <ul class="list-unstyled footer-links small">
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Trang chủ</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Cửa hàng</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Tin tức</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Giỏ hàng</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold text-uppercase mb-3 text-white">Chính sách khách hàng</h6>
+          <ul class="list-unstyled footer-links small">
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Hướng dẫn mua hàng</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Chính sách đổi trả</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Bảo mật thông tin</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Phương thức thanh toán</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold text-uppercase mb-3 text-white">Liên hệ</h6>
+          <ul class="list-unstyled footer-links small">
+            <li class="mb-2"><i class="fa-solid fa-location-dot text-warning me-2"></i>KP.Thạnh Hòa, P.Thới Hòa, TP.HCM</a></li>
+            <li class="mb-2"><i class="fa-solid fa-phone text-warning me-2"></i>0909 123 456</a></li>
+            <li class="mb-2"><i class="fa-solid fa-envelope text-warning me-2"></i> support@ebookonline.com.vn</a></li>
+            <li class="mb-2"><i class="fa-solid fa-clock text-warning me-2"></i> Phục vụ 24/7 trên toàn quốc</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="text-center text-secondary small">
+        &copy; 2026 <span class="text-warning fw-bold">Thuộc bản quyền của nhóm 1</span>. All rights reserved
+      </div>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

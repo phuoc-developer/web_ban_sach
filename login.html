@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập – Ebook-Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- ====== HÌNH NỀN: khung cảnh hiệu sách ====== -->
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1920 920" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ánh đèn / mặt trời góc trái -->
+      <circle cx="40" cy="60" r="95" fill="#f7c948"/>
+      <!-- Mây -->
+      <g fill="#fff">
+        <ellipse cx="70" cy="165" rx="60" ry="26"/>
+        <ellipse cx="45" cy="150" rx="34" ry="30"/>
+        <ellipse cx="100" cy="145" rx="38" ry="32"/>
+      </g>
+      <g fill="#fff">
+        <ellipse cx="1640" cy="335" rx="150" ry="36"/>
+        <ellipse cx="1610" cy="300" rx="55" ry="45"/>
+        <ellipse cx="1700" cy="285" rx="60" ry="55"/>
+        <ellipse cx="1770" cy="320" rx="40" ry="35"/>
+      </g>
+
+      <!-- Đồi bên trái -->
+      <path d="M0 920 L0 330 Q40 300 120 330 L120 470 Q330 470 470 500 Q500 520 440 560 Q320 600 330 660 Q420 780 760 920 Z" fill="#3b3646"/>
+
+      <!-- Cây thông -->
+      <g fill="#3b3646">
+        <path d="M90 255 L55 335 L72 335 L40 410 L140 410 L108 335 L125 335 Z"/>
+        <path d="M175 305 L150 370 L162 370 L140 430 L215 430 L192 370 L204 370 Z"/>
+      </g>
+
+      <!-- Chồng sách khổng lồ trên đồi -->
+      <g>
+        <rect x="150" y="440" width="230" height="34" rx="4" fill="#2f2b39"/>
+        <rect x="165" y="474" width="205" height="30" rx="4" fill="#4a4558"/>
+        <rect x="140" y="504" width="250" height="36" rx="4" fill="#2f2b39"/>
+        <rect x="170" y="540" width="200" height="28" rx="4" fill="#4a4558"/>
+        <g stroke="#7d788c" stroke-width="3" stroke-linecap="round">
+          <line x1="165" y1="457" x2="355" y2="457"/>
+          <line x1="180" y1="489" x2="350" y2="489"/>
+          <line x1="155" y1="522" x2="375" y2="522"/>
+        </g>
+        <!-- sách mở trên đỉnh chồng -->
+        <path d="M185 440 Q240 405 265 432 Q290 405 345 440 L345 446 L185 446 Z" fill="#e8dcc0"/>
+        <path d="M265 432 L265 446" stroke="#3b3646" stroke-width="3"/>
+      </g>
+
+      <!-- Giá sách khu phố bên phải (các gáy sách sinh bằng JS) -->
+      <g id="shelves"></g>
+
+      <!-- Đồi phải -->
+      <path d="M1400 920 Q1700 800 1920 790 L1920 920 Z" fill="#59566a"/>
+
+      <!-- Cây thông nền -->
+      <g fill="#3b3646">
+        <path d="M850 920 L880 830 L866 830 L895 760 L925 830 L910 830 L940 920 Z"/>
+        <path d="M1010 920 L1040 840 L1028 840 L1055 780 L1082 840 L1070 840 L1100 920 Z"/>
+        <path d="M1180 920 L1200 870 L1192 870 L1212 825 L1232 870 L1224 870 L1244 920 Z"/>
+      </g>
+    </svg>
+    <div class="pages" id="pages"></div>
+  </div>
+
+  <!-- ====== NỘI DUNG CHÍNH ====== -->
+  <main class="wrap">
+    <header class="logo">
+      <svg class="logo-icon" viewBox="0 0 120 70" aria-hidden="true">
+        <path d="M60 14 Q35 -2 6 8 L6 56 Q35 46 60 62 Q85 46 114 56 L114 8 Q85 -2 60 14 Z" fill="#fff"/>
+        <path d="M60 18 Q37 5 12 13 L12 50 Q36 43 60 56 Q84 43 108 50 L108 13 Q83 5 60 18 Z" fill="#e8dcc0"/>
+        <path d="M60 18 L60 56" stroke="#3b3646" stroke-width="3"/>
+        <g stroke="#b9ad92" stroke-width="2.5" stroke-linecap="round">
+          <line x1="20" y1="24" x2="50" y2="28"/><line x1="20" y1="32" x2="50" y2="36"/>
+          <line x1="70" y1="28" x2="100" y2="24"/><line x1="70" y1="36" x2="100" y2="32"/>
+        </g>
+        <path d="M82 4 l0 22 l7 -6 l7 6 l0 -22 z" fill="#e53e6a"/>
+      </svg>
+      <h1 class="logo-text">Ebook<span>-</span>Online</h1>
+    </header>
+
+    <section class="card" id="card">
+      <!-- ===== MÀN HÌNH ĐĂNG NHẬP ===== -->
+      <div class="view active" id="view-login">
+        <form id="login-form" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="login-email" placeholder="ten@email.com" autocomplete="email">
+            <small class="error" data-for="login-email"></small>
+          </label>
+          <label class="field">
+            <span>Mật khẩu</span>
+            <div class="pw">
+              <input type="password" id="login-password" placeholder="Nhập mật khẩu" autocomplete="current-password">
+              <button type="button" class="eye" data-target="login-password" aria-label="Hiện/ẩn mật khẩu">👁</button>
+            </div>
+            <small class="error" data-for="login-password"></small>
+          </label>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="remember"> Ghi nhớ đăng nhập</label>
+            <a href="#" id="forgot">Quên mật khẩu?</a>
+          </div>
+          <button type="submit" class="btn btn-primary">Đăng nhập</button>
+        </form>
+        <div class="divider"><span>hoặc đăng nhập bằng</span></div>
+        <button type="button" class="btn btn-google" data-provider="Google">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8a6 6 0 1 1 0-12c1.9 0 3.2.8 3.9 1.5l2.7-2.6A9.8 9.8 0 0 0 12 2a10 10 0 1 0 0 20c5.8 0 9.6-4 9.6-9.8 0-.7-.1-1.2-.2-2z"/></svg>
+          Đăng nhập với Google
+        </button>
+        <button type="button" class="btn btn-facebook" data-provider="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+          Đăng nhập với Facebook
+        </button>
+        <p class="switch">Chưa có tài khoản?<br><a href="#" data-go="register">Đăng ký ngay</a></p>
+      </div>
+      <!-- ===== MÀN HÌNH ĐĂNG KÝ ===== -->
+      <div class="view" id="view-register">
+        <p class="card-title">Tạo tài khoản mới</p>
+        <form id="register-form" novalidate>
+          <label class="field">
+            <span>Họ và tên</span>
+            <input type="text" id="reg-name" placeholder="Nguyễn Văn A" autocomplete="name">
+            <small class="error" data-for="reg-name"></small>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="reg-email" placeholder="ten@email.com" autocomplete="email">
+            <small class="error" data-for="reg-email"></small>
+          </label>
+          <label class="field">
+            <span>Mật khẩu</span>
+            <div class="pw">
+              <input type="password" id="reg-password" placeholder="Ít nhất 6 ký tự" autocomplete="new-password">
+              <button type="button" class="eye" data-target="reg-password" aria-label="Hiện/ẩn mật khẩu">👁</button>
+            </div>
+            <small class="error" data-for="reg-password"></small>
+          </label>
+          <label class="field">
+            <span>Nhập lại mật khẩu</span>
+            <input type="password" id="reg-confirm" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+            <small class="error" data-for="reg-confirm"></small>
+          </label>
+          <button type="submit" class="btn btn-primary">Đăng ký</button>
+        </form>
+        <div class="divider"><span>hoặc đăng ký bằng</span></div>
+        <div class="social-row">
+          <button type="button" class="btn btn-google" data-provider="Google">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8a6 6 0 1 1 0-12c1.9 0 3.2.8 3.9 1.5l2.7-2.6A9.8 9.8 0 0 0 12 2a10 10 0 1 0 0 20c5.8 0 9.6-4 9.6-9.8 0-.7-.1-1.2-.2-2z"/></svg>
+            Google
+          </button>
+          <button type="button" class="btn btn-facebook" data-provider="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+            Facebook
+          </button>
+        </div>
+        <p class="switch">Đã có tài khoản?<br><a href="#" data-go="login">Đăng nhập</a></p>
+      </div>
+      <!-- ===== MÀN HÌNH THÀNH CÔNG ===== -->
+      <div class="view" id="view-done">
+        <div class="done">
+          <div class="done-icon">📚</div>
+          <p class="card-title" id="done-title">Đăng nhập thành công!</p>
+          <p class="done-text" id="done-text"></p>
+          <button type="button" class="btn btn-primary" id="logout">Đăng xuất</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="footer">
+    <a href="#">Giới thiệu</a>
+    <a href="#">Điều khoản</a>
+    <a href="#">Chính sách bảo mật</a>
+    <a href="#">Liên hệ</a>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
